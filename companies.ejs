@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR TALENT PARTNERS</span>
+    <h1>Participating companies</h1>
+    <p class="muted">
+      Manage representative accounts, interview quotas and preferences.
+    </p>
+  </div>
+  <% if (!programSettings.matchingFinalized) { %>
+  <a class="button" href="/admin/companies/add">+ Add company</a>
+  <% } %>
+</div>
+<%- include('partials/program-status') %>
+<section class="panel">
+  <div class="panel-heading">
+    <h2>
+      <%= companyRows.length %>
+      companies
+    </h2>
+    <input
+      type="search"
+      class="table-search"
+      data-table-search
+      placeholder="Search companies…"
+      aria-label="Search companies"
+    />
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Company / representative</th>
+          <th>Language</th>
+          <th>Quota</th>
+          <th>Min. CGPA</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const companyRecord of companyRows) { %>
+        <tr data-search-row>
+          <td>
+            <strong><%= companyRecord.companyName %></strong>
+            <small>
+              <%= companyRecord.representativeName %>
+              ·
+              <%= companyRecord.email %>
+            </small>
+          </td>
+          <td><%= companyRecord.interviewLanguage %></td>
+          <td>
+            <span class="badge">
+              <%= companyRecord.interviewQuota %>
+              places
+            </span>
+          </td>
+          <td><%= companyRecord.minimumCgpa ?? '—' %></td>
+          <td>
+            <div class="actions">
+              <a href="/admin/companies/<%= companyRecord.companyId %>/edit">
+                View / edit ↗
+              </a>
+              <% if (!programSettings.matchingFinalized) { %>
+              <form
+                action="/admin/companies/<%= companyRecord.companyId %>/delete"
+                method="post"
+                data-confirm="Delete this company, its representative account and its matches?"
+              >
+                <%- include('partials/token') %>
+                <button class="text-button danger">Delete</button>
+              </form>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+        <% } %>
+        <% if (!companyRows.length) { %>
+        <tr>
+          <td colspan="5" class="empty-state">
+            No companies yet. Add one to begin.
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('partials/footer') %>

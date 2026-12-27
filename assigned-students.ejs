@@ -1,0 +1,85 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR FUTURE TALENT</span>
+    <h1>Meet your interviewees.</h1>
+    <p class="muted">
+      <%= companyRecord.companyName %>
+      · Review assigned students and download their CVs.
+    </p>
+  </div>
+  <span class="badge">
+    <%= assignedStudents.length %>
+    /
+    <%= companyRecord.interviewQuota %>
+    places filled
+  </span>
+</div>
+<% if (!programSettings.matchingFinalized) { %>
+<section class="panel empty-state">
+  <span class="empty-icon">↗</span>
+  <h2>Your interview list is on its way.</h2>
+  <p>
+    Assigned students and CVs will be available after the Career Center approves
+    the final matches.
+  </p>
+</section>
+<% } else { %>
+<section class="panel">
+  <div class="panel-heading">
+    <h2>Confirmed students</h2>
+    <input
+      type="search"
+      class="table-search"
+      data-table-search
+      placeholder="Search students…"
+      aria-label="Search assigned students"
+    />
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Department</th>
+          <th>CGPA</th>
+          <th>Language</th>
+          <th>CV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const studentRecord of assignedStudents) { %>
+        <tr data-search-row>
+          <td>
+            <strong>
+              <%= studentRecord.givenName %>
+              <%= studentRecord.familyName %>
+            </strong>
+            <small><%= studentRecord.email %></small>
+          </td>
+          <td><%= studentRecord.departmentName %></td>
+          <td><%= studentRecord.cgpa %></td>
+          <td><%= studentRecord.interviewLanguage %></td>
+          <td>
+            <a
+              class="button small secondary"
+              href="/cv/<%= studentRecord.studentId %>"
+            >
+              ↓ Download CV
+            </a>
+          </td>
+        </tr>
+        <% } %>
+        <% if (!assignedStudents.length) { %>
+        <tr>
+          <td class="empty-state" colspan="5">
+            No students were assigned to your company in this round.
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<% } %>
+<%- include('partials/footer') %>

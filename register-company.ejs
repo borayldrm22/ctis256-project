@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+<section class="registration-card">
+  <a class="back-link" href="/login">← Back to sign in</a>
+  <span class="eyebrow">FOR COMPANIES</span>
+  <h1>Meet your future talent.</h1>
+  <p class="muted">
+    Create a representative account to set your company's interview preferences.
+  </p>
+  <%- include('partials/errors') %>
+  <form action="/register/company" method="post">
+    <%- include('partials/token') %>
+    <div class="form-grid">
+      <label>
+        Company name
+        <input
+          name="companyName"
+          value="<%= form.companyName || '' %>"
+          minlength="2"
+          maxlength="120"
+          required
+        />
+      </label>
+      <label>
+        Representative name
+        <input
+          name="representativeName"
+          value="<%= form.representativeName || '' %>"
+          minlength="2"
+          maxlength="120"
+          required
+        />
+      </label>
+      <label>
+        Email address
+        <input
+          type="email"
+          name="email"
+          value="<%= form.email || '' %>"
+          maxlength="160"
+          required
+        />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          minlength="5"
+          maxlength="72"
+          required
+          autocomplete="new-password"
+        />
+      </label>
+    </div>
+    <button class="button">Create company account →</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

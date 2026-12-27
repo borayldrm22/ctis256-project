@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<section class="panel empty-state">
+  <span class="eyebrow">YAMS CAREER CENTER</span>
+  <h1><%= title %></h1>
+  <p class="muted"><%= message %></p>
+  <a
+    class="button secondary"
+    href="<%= currentUser ? '/dashboard' : '/login' %>"
+  >
+    Back to workspace →
+  </a>
+</section>
+<%- include('partials/footer') %>

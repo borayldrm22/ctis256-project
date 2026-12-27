@@ -1,0 +1,83 @@
+<%- include('partials/header') %>
+<section class="registration-card">
+  <a class="back-link" href="/login">← Back to sign in</a>
+  <span class="eyebrow">FOR STUDENTS</span>
+  <h1>Your next step starts here.</h1>
+  <p class="muted">
+    Create your account, then complete your profile and upload your CV.
+  </p>
+  <%- include('partials/errors') %>
+  <form action="/register/student" method="post">
+    <%- include('partials/token') %>
+    <div class="form-grid">
+      <label>
+        Student ID
+        <input
+          name="studentNumber"
+          value="<%= form.studentNumber || '' %>"
+          pattern="[0-9]{8}"
+          maxlength="8"
+          required
+          placeholder="Eight-digit student ID"
+        />
+      </label>
+      <label>
+        Bilkent email
+        <input
+          type="email"
+          name="email"
+          value="<%= form.email || '' %>"
+          maxlength="160"
+          required
+          placeholder="firstname@bilkent.edu.tr"
+        />
+      </label>
+      <label>
+        Name
+        <input
+          name="givenName"
+          value="<%= form.givenName || '' %>"
+          maxlength="60"
+          required
+        />
+      </label>
+      <label>
+        Surname
+        <input
+          name="familyName"
+          value="<%= form.familyName || '' %>"
+          maxlength="60"
+          required
+        />
+      </label>
+      <label>
+        Academic department
+        <select name="departmentId" required>
+          <option value="">Select your department</option>
+          <% for (const departmentRecord of departments) { %>
+          <option
+            value="<%= departmentRecord.departmentId %>"
+            <%= Number(form.departmentId) === departmentRecord.departmentId ? 'selected' : '' %>
+          >
+            <%= departmentRecord.departmentName %>
+          </option>
+          <% } %>
+        </select>
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          minlength="5"
+          maxlength="72"
+          required
+          autocomplete="new-password"
+          placeholder="5–72 characters"
+        />
+      </label>
+    </div>
+    <button class="button">Create student account →</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

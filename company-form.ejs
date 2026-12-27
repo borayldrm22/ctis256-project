@@ -1,0 +1,159 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">BUILD YOUR INTERVIEW PLAN</span>
+    <h1>
+      <%= companyRecord ? form.companyName : 'A new connection starts here.' %>
+    </h1>
+    <p class="muted">
+      Share what your company does and who you would like to meet.
+    </p>
+  </div>
+  <% if (adminMode) { %>
+  <a class="button secondary" href="/admin/companies">← All companies</a>
+  <% } %>
+</div>
+<%- include('partials/program-status') %>
+<%- include('partials/errors') %>
+<form
+  method="post"
+  action="<%= adminMode ? (companyRecord ? '/admin/companies/' + companyRecord.companyId + '/edit' : '/admin/companies/add') : '/company/profile' %>"
+>
+  <%- include('partials/token') %>
+  <fieldset <%= programSettings.matchingFinalized ? 'disabled' : '' %>>
+    <div class="profile-grid">
+      <section class="panel">
+        <h2>Company information</h2>
+        <div class="form-grid">
+          <label>
+            Company name
+            <input
+              name="companyName"
+              value="<%= form.companyName || '' %>"
+              minlength="2"
+              maxlength="120"
+              required
+            />
+          </label>
+          <label>
+            Representative name
+            <input
+              name="representativeName"
+              value="<%= form.representativeName || '' %>"
+              minlength="2"
+              maxlength="120"
+              required
+            />
+          </label>
+          <% if (!companyRecord) { %>
+          <label>
+            Representative email
+            <input
+              type="email"
+              name="email"
+              value="<%= form.email || '' %>"
+              maxlength="160"
+              required
+            />
+          </label>
+          <label>
+            Initial password
+            <input
+              type="password"
+              name="password"
+              minlength="5"
+              maxlength="72"
+              required
+              autocomplete="new-password"
+            />
+          </label>
+          <% } else { %>
+          <label>
+            Account email
+            <input value="<%= companyRecord.email %>" disabled />
+          </label>
+          <% } %>
+          <%- include('partials/language') %>
+        </div>
+        <label>
+          Company description
+          <textarea
+            name="companyDescription"
+            rows="6"
+            maxlength="2000"
+            placeholder="What does your company do? What opportunities can students explore?"
+          >
+<%= form.companyDescription || '' %></textarea>
+        </label>
+        <h3>Preferred sectors</h3>
+        <p class="help">
+          At least one shared sector is required for every match. Select a
+          sector to participate in matching.
+        </p>
+        <div class="choice-grid">
+          <% for (const sectorRecord of sectors) { %>
+          <label class="choice">
+            <input
+              type="checkbox"
+              name="sectorIds"
+              value="<%= sectorRecord.sectorId %>"
+              <%= (form.sectorIds || []).includes(sectorRecord.sectorId) ? 'checked' : '' %>
+            />
+            <span><%= sectorRecord.sectorName %></span>
+          </label>
+          <% } %>
+        </div>
+      </section>
+      <section class="panel">
+        <span class="eyebrow">INTERVIEW PREFERENCES</span>
+        <h2>Who would you like to meet?</h2>
+        <div class="form-grid">
+          <label>
+            Interview quota
+            <input
+              name="interviewQuota"
+              type="number"
+              min="0"
+              max="1000"
+              step="1"
+              required
+              value="<%= form.interviewQuota ?? 0 %>"
+            />
+          </label>
+          <label>
+            Minimum CGPA · optional
+            <input
+              name="minimumCgpa"
+              type="number"
+              min="0"
+              max="4"
+              step="0.01"
+              value="<%= form.minimumCgpa ?? '' %>"
+              placeholder="No minimum"
+            />
+          </label>
+        </div>
+        <h3>Preferred departments</h3>
+        <p class="help">
+          Students from these departments receive higher priority. Leave empty
+          to give all departments equal priority.
+        </p>
+        <div class="choice-grid one-column">
+          <% for (const departmentRecord of departments) { %>
+          <label class="choice">
+            <input
+              type="checkbox"
+              name="departmentIds"
+              value="<%= departmentRecord.departmentId %>"
+              <%= (form.departmentIds || []).includes(departmentRecord.departmentId) ? 'checked' : '' %>
+            />
+            <span><%= departmentRecord.departmentName %></span>
+          </label>
+          <% } %>
+        </div>
+      </section>
+    </div>
+    <button class="button">Save company and preferences →</button>
+  </fieldset>
+</form>
+<%- include('partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR NEXT CONVERSATIONS</span>
+    <h1>Meet what's next.</h1>
+    <p class="muted">Your confirmed interview companies will appear here.</p>
+  </div>
+</div>
+<% if (!programSettings.matchingFinalized) { %>
+<section class="panel empty-state">
+  <span class="empty-icon">↗</span>
+  <h2>Good things take a little time.</h2>
+  <p>
+    The Career Center is reviewing the interview plan. Results will appear after
+    final approval.
+  </p>
+  <a class="button secondary" href="/student/profile">View my application</a>
+</section>
+<% } else if (!matchRows.length) { %>
+<section class="panel empty-state">
+  <h2>No interview assigned this round.</h2>
+  <p>
+    The finalized plan does not include a company match for your application.
+    Contact the Career Center for further information.
+  </p>
+</section>
+<% } else { %>
+<div class="result-grid">
+  <% for (const matchRecord of matchRows) { %>
+  <section class="panel result-card">
+    <span class="badge green">Confirmed interview</span>
+    <h2><%= matchRecord.companyName %></h2>
+    <p class="muted">
+      You have been matched with this company. The Career Center will share
+      scheduling details separately.
+    </p>
+    <span class="result-arrow">↗</span>
+  </section>
+  <% } %>
+</div>
+<% } %>
+<%- include('partials/footer') %>

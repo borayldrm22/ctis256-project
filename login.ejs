@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<div class="auth-layout">
+  <section class="auth-story">
+    <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+    <h1>
+      Good conversations.
+      <br />
+      Great possibilities
+      <span>.</span>
+    </h1>
+    <p>
+      One place for students, companies and the Career Center to turn potential
+      into an interview.
+    </p>
+    <div class="story-card">
+      <span class="story-number">01 → 02 → 03</span>
+      <h3>Apply. Connect. Meet.</h3>
+      <p>
+        Complete your profile, share your interests and find the people who want
+        to meet you.
+      </p>
+    </div>
+    <span class="story-footer">Interview Adventure with Talent Hunters</span>
+  </section>
+  <section class="auth-card">
+    <span class="eyebrow">WELCOME TO YAMS</span>
+    <h2>Welcome back</h2>
+    <p class="muted">Sign in to your Career Center workspace.</p>
+    <%- include('partials/errors') %>
+    <form action="/login" method="post">
+      <%- include('partials/token') %>
+      <label>
+        Email address
+        <input
+          type="email"
+          name="email"
+          value="<%= form.email || '' %>"
+          autocomplete="username"
+          maxlength="160"
+          placeholder="you@bilkent.edu.tr"
+          required
+        />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          maxlength="72"
+          required
+          placeholder="Enter your password"
+        />
+      </label>
+      <button class="button full">
+        Sign in
+        <span>→</span>
+      </button>
+    </form>
+    <div class="auth-divider"></div>
+    <p class="muted">Joining this year's program?</p>
+    <div class="registration-links">
+      <a href="/register/student">I'm a student ↗</a>
+      <a href="/register/company">I represent a company ↗</a>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

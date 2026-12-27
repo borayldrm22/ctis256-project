@@ -1,0 +1,164 @@
+<%- include('partials/header') %>
+<% const closedWindow = Date.now() > new Date(programSettings.applicationDeadline.replace(' ','T') + 'Z').getTime(); const editingLocked = programSettings.matchingFinalized || closedWindow; %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">YOUR NEXT CHAPTER</span>
+    <h1>Your story. Your next step.</h1>
+    <p class="muted">
+      Tell companies who you are and what you want to explore.
+    </p>
+  </div>
+  <span class="badge <%= studentRecord.applicationSubmitted ? 'green' : '' %>">
+    <%= studentRecord.applicationSubmitted ? 'Application submitted' : 'Draft application' %>
+  </span>
+</div>
+<%- include('partials/program-status') %>
+<% if (closedWindow) { %>
+<div class="notice error">
+  The application deadline has passed. Profile, CV and submission changes are
+  closed.
+</div>
+<% } %>
+<%- include('partials/errors') %>
+<div class="profile-grid">
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>01 · Personal profile</h2>
+      <span class="muted"><%= studentRecord.studentNumber %></span>
+    </div>
+    <form action="/student/profile" method="post">
+      <%- include('partials/token') %>
+      <fieldset <%= editingLocked ? 'disabled' : '' %>>
+        <div class="form-grid">
+          <label>
+            Name
+            <input
+              name="givenName"
+              value="<%= form.givenName || '' %>"
+              maxlength="60"
+              required
+            />
+          </label>
+          <label>
+            Surname
+            <input
+              name="familyName"
+              value="<%= form.familyName || '' %>"
+              maxlength="60"
+              required
+            />
+          </label>
+          <label>
+            Department
+            <select name="departmentId" required>
+              <% for (const departmentRecord of departments) { %>
+              <option
+                value="<%= departmentRecord.departmentId %>"
+                <%= Number(form.departmentId) === departmentRecord.departmentId ? 'selected' : '' %>
+              >
+                <%= departmentRecord.departmentName %>
+              </option>
+              <% } %>
+            </select>
+          </label>
+          <label>
+            CGPA
+            <input
+              name="cgpa"
+              type="number"
+              min="0"
+              max="4"
+              step="0.01"
+              value="<%= form.cgpa ?? '' %>"
+              required
+              placeholder="0.00–4.00"
+            />
+          </label>
+          <%- include('partials/language') %>
+          <label>
+            Email address
+            <input value="<%= studentRecord.email %>" disabled />
+          </label>
+        </div>
+        <div class="field-heading">
+          <h3>Preferred sectors</h3>
+          <span class="muted" data-sector-count>Choose up to five</span>
+        </div>
+        <div class="choice-grid" data-sector-limit="5">
+          <% for (const sectorRecord of sectors) { %>
+          <label class="choice">
+            <input
+              type="checkbox"
+              name="sectorIds"
+              value="<%= sectorRecord.sectorId %>"
+              <%= (form.sectorIds || []).includes(sectorRecord.sectorId) ? 'checked' : '' %>
+            />
+            <span><%= sectorRecord.sectorName %></span>
+          </label>
+          <% } %>
+        </div>
+        <p class="help">
+          Choose at least one sector. Saving changes returns your application to
+          draft for a fresh review.
+        </p>
+        <button class="button">Save profile →</button>
+      </fieldset>
+    </form>
+  </section>
+  <div>
+    <section class="panel">
+      <span class="eyebrow">02 · YOUR CV</span>
+      <h2>A little more about you.</h2>
+      <p class="muted">
+        Upload a PDF, up to 5 MB. You can replace it before the deadline.
+      </p>
+      <% if (studentRecord.cvFilename) { %>
+      <a class="document-link" href="/cv/<%= studentRecord.studentId %>">
+        ↓ Download current CV
+      </a>
+      <% } %>
+      <form
+        action="/student/cv?formToken=<%= formToken %>"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <label class="file-label">
+          Choose PDF CV
+          <input
+            type="file"
+            name="cvDocument"
+            accept="application/pdf,.pdf"
+            required
+            <%= editingLocked ? 'disabled' : '' %>
+          />
+        </label>
+        <button class="button secondary" <%= editingLocked ? 'disabled' : '' %>>
+          <%= studentRecord.cvFilename ? 'Replace CV' : 'Upload CV' %>
+        </button>
+      </form>
+    </section>
+    <section class="panel submit-panel">
+      <span class="eyebrow">03 · READY WHEN YOU ARE</span>
+      <h2>Make it official.</h2>
+      <p class="muted">
+        Save your profile and upload your CV, then submit for Career Center
+        evaluation.
+      </p>
+      <p class="help">
+        Deadline:
+        <%= new Date(programSettings.applicationDeadline.replace(' ','T') + 'Z').toLocaleString('en-GB', {timeZone:'Europe/Istanbul'}) %>
+        (Türkiye)
+      </p>
+      <form action="/student/submit" method="post">
+        <%- include('partials/token') %>
+        <button
+          class="button full"
+          <%= editingLocked || studentRecord.applicationSubmitted ? 'disabled' : '' %>
+        >
+          Submit application →
+        </button>
+      </form>
+    </section>
+  </div>
+</div>
+<%- include('partials/footer') %>

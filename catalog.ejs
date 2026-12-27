@@ -1,0 +1,125 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">PROGRAM SETUP</span>
+    <h1><%= title %></h1>
+    <p class="muted">Keep the program's reference information up to date.</p>
+  </div>
+  <span class="badge">
+    <%= catalogRows.length %>
+    records
+  </span>
+</div>
+<%- include('partials/program-status') %>
+<%- include('partials/errors') %>
+<section class="panel">
+  <h2>
+    Add
+    <%= catalogType === 'departments' ? 'a department' : 'a sector' %>
+  </h2>
+  <form
+    class="inline-form"
+    action="/admin/<%= catalogType %>/add"
+    method="post"
+  >
+    <%- include('partials/token') %>
+    <label class="grow">
+      Name
+      <input
+        name="catalogName"
+        minlength="2"
+        maxlength="100"
+        required
+        value="<%= typeof editingId !== 'undefined' && editingId ? '' : (form.catalogName || '') %>"
+        placeholder="<%= catalogType === 'departments' ? 'e.g. Computer Engineering' : 'e.g. Software' %>"
+        <%= programSettings.matchingFinalized ? 'disabled' : '' %>
+      />
+    </label>
+    <button
+      class="button"
+      <%= programSettings.matchingFinalized ? 'disabled' : '' %>
+    >
+      + Add record
+    </button>
+  </form>
+</section>
+<section class="panel">
+  <div class="panel-heading">
+    <h2>All records</h2>
+    <input
+      class="table-search"
+      type="search"
+      data-table-search
+      placeholder="Search records…"
+      aria-label="Search records"
+    />
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const catalogRecord of catalogRows) { %>
+        <tr data-search-row>
+          <td class="muted"><%= catalogRecord[recordKey] %></td>
+          <td>
+            <form
+              id="edit-<%= catalogRecord[recordKey] %>"
+              method="post"
+              action="/admin/<%= catalogType %>/<%= catalogRecord[recordKey] %>/edit"
+            >
+              <%- include('partials/token') %>
+              <input
+                name="catalogName"
+                aria-label="Edit <%= catalogRecord[nameKey] %>"
+                value="<%= typeof editingId !== 'undefined' && editingId === catalogRecord[recordKey] ? form.catalogName : catalogRecord[nameKey] %>"
+                minlength="2"
+                maxlength="100"
+                required
+                <%= programSettings.matchingFinalized ? 'disabled' : '' %>
+              />
+            </form>
+          </td>
+          <td>
+            <div class="actions">
+              <button
+                form="edit-<%= catalogRecord[recordKey] %>"
+                class="button small secondary"
+                <%= programSettings.matchingFinalized ? 'disabled' : '' %>
+              >
+                Save
+              </button>
+              <form
+                action="/admin/<%= catalogType %>/<%= catalogRecord[recordKey] %>/delete"
+                method="post"
+                data-confirm="Delete this record? Preferences and draft suggestions may be affected."
+              >
+                <%- include('partials/token') %>
+                <button
+                  class="text-button danger"
+                  <%= programSettings.matchingFinalized ? 'disabled' : '' %>
+                >
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        <% } %>
+        <% if (!catalogRows.length) { %>
+        <tr>
+          <td colspan="3" class="empty-state">
+            No records yet. Add one above.
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('partials/footer') %>
