@@ -1,0 +1,83 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">STUDENT APPLICATION</span>
+    <h1>
+      <%= studentRecord.givenName %>
+      <%= studentRecord.familyName %>
+    </h1>
+    <p class="muted">
+      <%= studentRecord.studentNumber %>
+      ·
+      <%= studentRecord.email %>
+    </p>
+  </div>
+  <a class="button secondary" href="/admin/students">← All applications</a>
+</div>
+<%- include('partials/program-status') %>
+<%- include('partials/errors') %>
+<div class="dashboard-grid">
+  <section class="panel">
+    <h2>Application details</h2>
+    <dl>
+      <dt>Department</dt>
+      <dd><%= studentRecord.departmentName %></dd>
+      <dt>CGPA</dt>
+      <dd><%= studentRecord.cgpa ?? 'Not provided' %></dd>
+      <dt>Interview language</dt>
+      <dd><%= studentRecord.interviewLanguage %></dd>
+      <dt>Status</dt>
+      <dd><%= studentRecord.applicationSubmitted ? 'Submitted' : 'Draft' %></dd>
+      <dt>Preferred sectors</dt>
+      <dd>
+        <%= sectors.filter((sectorRecord) => studentRecord.sectorIds.includes(sectorRecord.sectorId)).map((sectorRecord) => sectorRecord.sectorName).join(', ') || 'None selected' %>
+      </dd>
+    </dl>
+    <% if (studentRecord.cvFilename) { %>
+    <a class="button secondary" href="/cv/<%= studentRecord.studentId %>">
+      ↓ Download CV
+    </a>
+    <% } else { %>
+    <p class="muted">No CV uploaded.</p>
+    <% } %>
+  </section>
+  <section class="panel">
+    <span class="eyebrow">CAREER CENTER EVALUATION</span>
+    <h2>Recognize their potential.</h2>
+    <p class="muted">
+      Review the application and CV. The score is used to rank eligible students
+      during matching.
+    </p>
+    <form
+      action="/admin/students/<%= studentRecord.studentId %>/evaluate"
+      method="post"
+    >
+      <%- include('partials/token') %>
+      <label>
+        Evaluation score · out of 100
+        <input
+          type="number"
+          name="evaluationScore"
+          min="0"
+          max="100"
+          step="0.01"
+          value="<%= form.evaluationScore ?? '' %>"
+          required
+          <%= programSettings.matchingFinalized || !studentRecord.applicationSubmitted ? 'disabled' : '' %>
+        />
+      </label>
+      <button
+        class="button"
+        <%= programSettings.matchingFinalized || !studentRecord.applicationSubmitted ? 'disabled' : '' %>
+      >
+        Save evaluation →
+      </button>
+    </form>
+    <% if (!studentRecord.applicationSubmitted) { %>
+    <p class="help">
+      The student must submit their application before evaluation.
+    </p>
+    <% } %>
+  </section>
+</div>
+<%- include('partials/footer') %>

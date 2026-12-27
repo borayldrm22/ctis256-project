@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">GET TO KNOW YOUR APPLICANTS</span>
+    <h1>Student applications</h1>
+    <p class="muted">
+      Review profiles and CVs, then assign an evaluation score out of 100.
+    </p>
+  </div>
+  <span class="badge">
+    <%= studentRows.filter((studentRecord) => studentRecord.applicationSubmitted).length %>
+    submitted
+  </span>
+</div>
+<%- include('partials/program-status') %>
+<section class="panel">
+  <div class="panel-heading">
+    <h2>All students</h2>
+    <input
+      type="search"
+      class="table-search"
+      data-table-search
+      placeholder="Search name, ID or department…"
+      aria-label="Search students"
+    />
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Department</th>
+          <th>CGPA</th>
+          <th>Application</th>
+          <th>Score</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const studentRecord of studentRows) { %>
+        <tr data-search-row>
+          <td>
+            <strong>
+              <%= studentRecord.givenName %>
+              <%= studentRecord.familyName %>
+            </strong>
+            <small><%= studentRecord.studentNumber %></small>
+          </td>
+          <td><%= studentRecord.departmentName %></td>
+          <td><%= studentRecord.cgpa ?? '—' %></td>
+          <td>
+            <span
+              class="badge <%= studentRecord.applicationSubmitted ? 'green' : '' %>"
+            >
+              <%= studentRecord.applicationSubmitted ? 'Submitted' : 'Draft' %>
+            </span>
+          </td>
+          <td><%= studentRecord.evaluationScore ?? 'Not evaluated' %></td>
+          <td>
+            <a href="/admin/students/<%= studentRecord.studentId %>">
+              Review ↗
+            </a>
+          </td>
+        </tr>
+        <% } %>
+        <% if (!studentRows.length) { %>
+        <tr>
+          <td colspan="6" class="empty-state">No student accounts yet.</td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('partials/footer') %>
