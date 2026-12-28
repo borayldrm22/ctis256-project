@@ -1,0 +1,10 @@
+<% if (Object.keys(errorList).length) { %>
+<div class="notice error" role="alert">
+  <strong>Please check your form.</strong>
+  <ul>
+    <% for (const fieldName of Object.keys(errorList)) { %>
+    <li><%= errorList[fieldName].msg %></li>
+    <% } %>
+  </ul>
+</div>
+<% } %>

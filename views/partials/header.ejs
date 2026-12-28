@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · YAMS</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+<% if (currentUser) { %>
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard">
+      <span class="brand-mark">y.</span>
+      <span>YAMS<small>CAREER CENTER</small></span>
+    </a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+    <% if (currentUser.userRole === 'admin') { %>
+      <a href="/admin">Overview <span>01</span></a>
+      <a href="/admin/students">Applications <span>02</span></a>
+      <a href="/admin/companies">Companies <span>03</span></a>
+      <a href="/admin/matching">Interview matching <span>04</span></a>
+      <a href="/admin/reports">Reports <span>05</span></a>
+      <p class="nav-label">PROGRAM SETUP</p>
+      <a href="/admin/departments">Departments</a>
+      <a href="/admin/sectors">Industry sectors</a>
+    <% } else if (currentUser.userRole === 'student') { %>
+      <a href="/student/profile">My application <span>01</span></a>
+      <a href="/student/results">My interviews <span>02</span></a>
+    <% } else { %>
+      <a href="/company/profile">Company profile <span>01</span></a>
+      <a href="/company/students">Assigned students <span>02</span></a>
+    <% } %>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="avatar"><%= currentUser.displayName.slice(0, 1).toUpperCase() %></div>
+      <div>
+        <strong><%= currentUser.displayName %></strong>
+        <small><%= currentUser.userRole %></small>
+      </div>
+      <form action="/logout" method="post">
+        <%- include('token') %>
+        <button class="logout" aria-label="Sign out" title="Sign out">↗</button>
+      </form>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <span>Career Center <span class="breadcrumb">/ <%= title %></span></span>
+      <span class="program-label"><span class="status-dot"></span> Interview Adventure</span>
+    </header>
+    <main>
+<% } else { %>
+    <main class="auth-page">
+      <a class="brand auth-brand" href="/login">
+        <span class="brand-mark">y.</span>
+        <span>YAMS<small>CAREER CENTER</small></span>
+      </a>
+<% } %>
+<% if (notice) { %>
+  <div class="notice <%= noticeType %>" role="status"><%= notice %></div>
+<% } %>

@@ -1,0 +1,13 @@
+<label>
+  Interview language
+  <select name="interviewLanguage" required>
+    <% for (const languageName of ['English','Turkish','Both']) { %>
+    <option
+      value="<%= languageName %>"
+      <%= form.interviewLanguage === languageName ? 'selected' : '' %>
+    >
+      <%= languageName === 'Both' ? 'English and Turkish' : languageName %>
+    </option>
+    <% } %>
+  </select>
+</label>
