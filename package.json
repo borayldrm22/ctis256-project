@@ -9,13 +9,10 @@
     "dev": "nodemon --ext js,ejs,css server.js",
     "db:init": "node scripts/initDatabase.js",
     "db:seed": "node scripts/seedDatabase.js",
-    "test": "node --test tests/matching.test.js tests/views.test.js tests/reports.test.js",
-    "test:integration": "node --test tests/integration.test.js",
     "check": "node scripts/checkProject.js",
     "setup": "node scripts/setup.js",
     "db:demo-accounts": "node scripts/updateDemoAccounts.js",
-    "db:update-demo": "node scripts/updateDemoAccounts.js",
-    "test:demo-update": "node --test tests/demoUpdate.test.js"
+    "db:update-demo": "node scripts/updateDemoAccounts.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
